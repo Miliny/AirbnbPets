@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirbnbPets — Hospedagem com cuidado individualizado</title>
+  <meta name="description" content="Hospedagem para pets de pequeno e médio porte com cuidado individualizado." />
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="ap-body">
+  <a class="sr-only" href="#main">Pular para o conteúdo</a>
+
+  <!-- HEADER -->
+  <header class="ap-header" id="header">
+    <div class="ap-container ap-header__inner">
+      <a class="ap-brand" href="#hero" aria-label="AirbnbPets - Página inicial">
+        <span class="ap-brand__mark">
+          <img class="ap-brand__logo" src="./assets/images/logo.jpeg" alt="AirbnbPets" />
+        </span>
+        <span class="ap-brand__name">AirbnbPets</span>
+      </a>
+
+      <nav class="ap-nav" aria-label="Navegação principal">
+        <a class="ap-nav__link" href="#reserva">Reservar</a>
+      </nav>
+
+      <div class="ap-header__actions">
+        <a class="ap-btn ap-btn--primary" href="#reserva">Reservar datas</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main" class="ap-main">
+
+    <!-- HERO -->
+    <section class="ap-hero" id="hero">
+      <div class="ap-container">
+
+        <!-- ✅ FORM ENVOLVE AS DUAS COLUNAS (não quebra JS e mantém layout 2 colunas) -->
+        <form class="ap-hero__grid" id="bookingForm" autocomplete="off">
+
+          <!-- =========================
+               ESQUERDA: Descrição + Quem sou + Cadastro de pets
+          ========================== -->
+          <div class="ap-hero__content">
+
+            <p class="ap-badge">Cuidado individualizado • Pequeno e médio porte</p>
+
+            <h1 class="ap-hero__title">
+              Encontre o dia para deixar seu pet conosco enquanto você viaja ou trabalha com tranquilidade
+            </h1>
+
+            <!-- ✅ DESCRIÇÃO + QUEM EU SOU (junto e atrativo) -->
+            <p class="ap-hero__subtitle" style="margin-bottom:10px;">
+              Não funcionamos como um hotel tradicional. Aqui é um ambiente residencial, tranquilo e seguro,
+              especializado para pets idosos, com deficiência ou com dificuldades de adaptação, oferecendo
+              atenção individual, rotina controlada e cuidados personalizados.
+            </p>
+
+            <div class="ap-card ap-card--feature" style="margin: 14px 0 14px;">
+              <h3 class="ap-card__heading" style="margin-bottom:6px;">Quem eu sou — <span style="color:#5A6455;">Tia Mimy</span></h3>
+              <p class="ap-card__text" style="margin-bottom:10px;">
+                Oi! Eu sou a <strong>Tia Mimy</strong> 💛 e cuido dos pets como se fossem da família —
+                com <strong>atenção individual</strong>, rotina tranquila e um ambiente residencial seguro.
+              </p>
+              <div class="ap-hero__highlights" style="margin-top:10px;">
+                <div class="ap-pill">Acompanhamento 24h</div>
+                <div class="ap-pill">Ambiente calmo</div>
+                <div class="ap-pill">Atualizações frequentes</div>
+              </div>
+            </div>
+
+            <!-- ✅ PETS AGORA NA ESQUERDA (abaixo da descrição) -->
+            <div class="ap-card ap-card--feature" style="margin-bottom:14px;">
+              <div class="ap-row ap-row--between">
+                <h3 class="ap-card__heading" style="margin:0;">Cadastro do(s) pet(s)</h3>
+
+                <div class="ap-row">
+                  <div class="ap-field" style="margin:0;">
+                    <label class="ap-label" for="petQuantidade">Quantidade *</label>
+                    <input class="ap-input" id="petQuantidade" type="number" min="1" value="1" style="width:120px;" />
+                  </div>
+
+                  <button class="ap-btn ap-btn--ghost ap-btn--sm" type="button" id="btnBuildPets">
+                    Gerar campos
+                  </button>
+                </div>
+              </div>
+
+              <!-- Campos dinâmicos dos pets -->
+              <div id="petsList" class="ap-petsList"></div>
+
+              <p class="ap-small ap-muted" style="margin-top:10px;">
+                * Esses dados ficam para organização e para a solicitação (sem cobrança automática).
+              </p>
+            </div>
+
+          </div>
+
+          <!-- =========================
+               DIREITA: Calendário + Dados responsável + Pagamento + Botão
+          ========================== -->
+          <aside class="ap-card ap-card--booking" id="reserva">
+
+            <h2 class="ap-card__title">Selecione as datas</h2>
+            <p class="ap-card__desc">
+              Valor fixo: <strong>R$ 60</strong> por dia de cuidado.
+            </p>
+
+            <!-- DATAS -->
+            <div class="ap-fieldset">
+              <div class="ap-field">
+                <label class="ap-label" for="checkIn">Check-in</label>
+                <input class="ap-input" id="checkIn" type="date" />
+              </div>
+
+              <div class="ap-field">
+                <label class="ap-label" for="checkOut">Check-out</label>
+                <input class="ap-input" id="checkOut" type="date" />
+              </div>
+            </div>
+
+            <!-- CALENDÁRIO -->
+            <div class="ap-calendar" id="calendarWidget">
+              <div class="ap-cal__header">
+                <button class="ap-cal__nav" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
+                <div class="ap-cal__title" id="calTitle"></div>
+                <button class="ap-cal__nav" id="calNext" type="button" aria-label="Próximo mês">›</button>
+              </div>
+
+              <div class="ap-cal__weekdays" aria-hidden="true">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span>
+                <span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+
+              <div class="ap-cal__grid" id="calGrid"></div>
+
+              <div class="ap-cal__legend">
+                <span class="ap-leg"><i class="ap-leg__dot ap-leg__dot--free"></i>Disponível</span>
+                <span class="ap-leg"><i class="ap-leg__dot ap-leg__dot--sel"></i>Selecionado</span>
+                <span class="ap-leg"><i class="ap-leg__dot ap-leg__dot--busy"></i>Ocupado</span>
+              </div>
+            </div>
+
+            <!-- PREÇO -->
+            <div class="ap-summary">
+              <div class="ap-summary__row">
+                <span>Dias</span>
+                <span><strong id="daysCount">0</strong></span>
+              </div>
+
+              <div class="ap-summary__row">
+                <span>Total</span>
+                <span><strong id="totalPrice">R$ 0</strong></span>
+              </div>
+            </div>
+
+            <!-- DADOS DO RESPONSÁVEL -->
+            <div class="ap-card ap-card--feature" style="margin-bottom:14px;">
+              <h3 class="ap-card__heading">Dados do responsável</h3>
+
+              <div class="ap-field">
+                <label class="ap-label" for="tutorNome">Nome completo *</label>
+                <input class="ap-input" id="tutorNome" required />
+              </div>
+
+              <div class="ap-fieldset">
+                <div class="ap-field">
+                  <label class="ap-label" for="tutorCpf">CPF *</label>
+                  <input class="ap-input" id="tutorCpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required />
+                </div>
+
+                <div class="ap-field">
+                  <label class="ap-label" for="tutorTelefone">Telefone / WhatsApp *</label>
+                  <input class="ap-input" id="tutorTelefone" inputmode="numeric" maxlength="15" placeholder="(61) 99999-9999" required />
+                </div>
+              </div>
+
+              <div class="ap-field">
+                <label class="ap-label" for="tutorEmail">E-mail</label>
+                <input class="ap-input" id="tutorEmail" type="email" />
+              </div>
+
+              <div class="ap-field">
+                <label class="ap-label" for="tutorEndereco">Endereço (bairro + cidade)</label>
+                <input class="ap-input" id="tutorEndereco" />
+              </div>
+            </div>
+
+            <!-- PAGAMENTO -->
+            <div class="ap-card ap-card--feature" style="margin-bottom:14px;">
+              <h3 class="ap-card__heading">Pagamento</h3>
+
+              <div class="ap-field">
+                <label class="ap-label" for="paymentMethod">Forma de pagamento *</label>
+                <select class="ap-input" id="paymentMethod" required>
+                  <option value="pix">Pix</option>
+                  <option value="debito">Débito</option>
+                  <option value="credito">Crédito</option>
+                </select>
+              </div>
+
+              <p class="ap-small ap-muted">
+                * Pagamento será combinado na confirmação (integração automática entra depois).
+              </p>
+            </div>
+
+            <!-- BOTÃO FINAL -->
+            <div class="ap-confirm-area">
+              <button class="ap-btn ap-btn--primary ap-btn--full" id="btnReserve" type="button">
+                Confirmar solicitação
+              </button>
+
+              <p class="ap-small ap-muted" style="margin-top:10px;">
+                * Solicitação simulada. Confirmação ocorre após contato.
+              </p>
+            </div>
+
+          </aside>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="ap-section" id="como-funciona">
+      <div class="ap-container">
+
+        <div class="ap-section__header">
+          <h2 class="ap-section__title">Como funciona a hospedagem</h2>
+          <p class="ap-section__subtitle">
+            Cada pet é único. Por isso, a hospedagem é organizada de forma personalizada,
+            respeitando rotina, alimentação e necessidades específicas — em um ambiente residencial, calmo e seguro.
+          </p>
+        </div>
+
+        <div class="ap-grid ap-grid--cards">
+
+          <div class="ap-card ap-card--feature">
+            <h3 class="ap-card__heading">Limite de hospedagem por data</h3>
+            <p class="ap-card__text">
+              Para garantir um cuidado realmente <strong>individualizado e seguro</strong>, o AirbnbPets
+              trabalha com um limite máximo de <strong>até 5 pets hospedados por dia</strong>.
+            </p>
+            <p class="ap-card__text">
+              Esse controle evita superlotação, reduz estresse entre os animais e permite atenção dedicada,
+              respeitando o perfil, rotina e necessidades específicas de cada pet.
+            </p>
+            <p class="ap-card__text">
+              Quando o limite diário é atingido, <strong>as datas ficam automaticamente indisponíveis</strong>
+              para novas solicitações.
+            </p>
+          </div>
+
+          <div class="ap-card ap-card--feature">
+            <h3 class="ap-card__heading">Rotina e passeios</h3>
+            <p class="ap-card__text">
+              Os passeios são feitos <strong>na frequência que o tutor solicitar</strong>,
+              respeitando a rotina habitual do pet, clima e segurança. Em dias chuvosos, a rotina pode ser adaptada
+              com atividades dentro de casa.
+            </p>
+          </div>
+
+          <div class="ap-card ap-card--feature">
+            <h3 class="ap-card__heading">Alimentação</h3>
+            <p class="ap-card__text">
+              A <strong>ração/alimentação é fornecida pelo tutor</strong>, principalmente por questões de
+              <strong>restrição alimentar</strong> e adaptação. Seguimos os horários e quantidades informadas.
+            </p>
+          </div>
+
+          <div class="ap-card ap-card--feature">
+            <h3 class="ap-card__heading">Saúde, restrições e medicamentos</h3>
+            <p class="ap-card__text">
+              Se o pet tiver alguma <strong>enfermidade</strong>, <strong>restrição</strong> ou precisar de
+              <strong>medicação</strong>, o tutor deve informar tudo com antecedência.
+              Os cuidados são seguidos conforme orientação, com controle por ficha para não haver erro.
+            </p>
+          </div>
+
+          <div class="ap-card ap-card--feature">
+            <h3 class="ap-card__heading">O que trazer</h3>
+            <ul class="ap-list">
+              <li>Até <strong>2 brinquedos</strong> (para manter a rotina sem excessos)</li>
+              <li><strong>1 roupinha</strong> (se o pet estiver acostumado)</li>
+              <li><strong>Caminha</strong> ou item de conforto</li>
+              <li><strong>Guia</strong></li>
+              <li><strong>Tapetes higiênicos</strong> (para as noites e dias chuvosos — Brasília é imprevisível)</li>
+              <li><strong>Ração/alimentação</strong> do pet (quantidade para o período)</li>
+            </ul>
+          </div>
+
+          <div class="ap-card ap-card--feature">
+            <h3 class="ap-card__heading">Requisitos para hospedagem</h3>
+            <ul class="ap-list">
+              <li>Foto do <strong>cartão de vacinação atualizado</strong></li>
+              <li>Informar se o pet é <strong>castrado</strong> ou não</li>
+              <li>Descrição do <strong>temperamento</strong> (medroso, sociável, reativo, etc.)</li>
+              <li>Informar <strong>restrições, alergias, enfermidades</strong> ou cuidados especiais</li>
+              <li>Se houver, informar <strong>medicamentos</strong> (nome, dose e horários)</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section class="ap-section" id="localizacao">
+      <div class="ap-container">
+
+        <div class="ap-section__header">
+          <h2 class="ap-section__title">Localização</h2>
+          <p class="ap-section__subtitle">
+            O AirbnbPets é um ambiente residencial, tranquilo e seguro, especializado para pets idosos,
+            com deficiência ou com dificuldades de adaptação, oferecendo atenção individual, rotina controlada
+            e cuidados personalizados.
+          </p>
+        </div>
+
+        <div class="ap-card ap-card--feature">
+          <p class="ap-card__text">
+            📍 <strong>Localização:</strong><br>
+            BR-040 – Residencial Santos Dumont<br>
+            CEP 72594-234 • Brasília / DF
+          </p>
+
+          <p class="ap-card__text">
+            Região residencial, silenciosa e de fácil acesso, ideal para pets que precisam
+            de um ambiente mais calmo e acolhedor.
+          </p>
+
+          <div class="ap-map">
+            <iframe
+              src="https://www.google.com/maps?q=72594-234+BR-040+Residencial+Santos+Dumont+Brasilia&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ap-footer">
+    <div class="ap-container">
+      <p class="ap-small ap-muted">
+        © <span id="yearNow"></span> AirbnbPets • Hospedagem com cuidado individualizado
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="./js/script.js"></script>
+  <script>
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

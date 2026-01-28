@@ -1,0 +1,586 @@
+/* -------------------------
+   Paleta (logo: Sage / Creme / Terracota / Champagne)
+-------------------------- */
+:root{
+  --base-1:#F5F5DC;
+  --base-2:#EFEFD6;
+
+  --sage:#A9B37A;
+  --sage-dark:#5A6455;
+
+  --terra:#B77455;
+  --wood:#A47149;
+
+  --champagne:#D7C8A1;
+
+  --text:#4A3F35;
+  --muted:#6B6157;
+  --white:#ffffff;
+
+  --shadow: 0 18px 45px rgba(74,63,53,0.12);
+  --shadow-soft: 0 10px 28px rgba(74,63,53,0.10);
+  --border: 1px solid rgba(74,63,53,0.14);
+
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+
+  --container: 1140px;
+}
+
+/* -------------------------
+   Reset/Base
+-------------------------- */
+*{ box-sizing:border-box; }
+html, body{ height:100%; }
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 560px at 20% -10%, rgba(169,179,122,0.18), transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, rgba(215,200,161,0.18), transparent 55%),
+    linear-gradient(180deg, var(--base-1), var(--base-1));
+}
+
+/* Papel de parede com mini logos (suave + animado) */
+.ap-body{ position: relative; }
+.ap-body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("../assets/images/logo.jpeg");
+  background-repeat: repeat;
+  background-size: 160px;
+  background-position: 0 0;
+  opacity: 0.045;
+  filter: grayscale(1) contrast(0.95) brightness(1.08);
+  animation: apBgFloat 140s ease-in-out infinite;
+}
+@keyframes apBgFloat{
+  0% { background-position: 0 0; }
+  50%  { background-position: 600px 420px; }
+  100% { background-position: 0 0; }
+}
+
+/* garante que conteúdo fica acima do wallpaper */
+.ap-header, .ap-main, .ap-footer{ position: relative; z-index: 1; }
+
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button, input, textarea, select{ font-family:inherit; }
+
+.ap-container{
+  width: min(var(--container), calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ap-muted{ color: var(--muted); }
+.ap-small{ font-size: 12px; line-height: 1.5; }
+
+.sr-only{
+  position:absolute;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* -------------------------
+   Header
+-------------------------- */
+.ap-header{
+  position: sticky;
+  top:0;
+  z-index:50;
+  background: rgba(245,245,220,0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(74,63,53,0.10);
+}
+
+.ap-header__inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding: 14px 0;
+}
+
+.ap-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.ap-brand__mark{
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+}
+
+.ap-brand__logo{
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.ap-brand__name{
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--sage-dark);
+}
+
+.ap-nav{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.ap-nav__link{
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 10px;
+  border-radius: 12px;
+  transition: transform .15s ease, background .15s ease;
+}
+.ap-nav__link:hover{
+  background: rgba(239,239,214,0.75);
+  transform: translateY(-1px);
+}
+
+.ap-header__actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* -------------------------
+   Buttons
+-------------------------- */
+.ap-btn{
+  border: 0;
+  cursor:pointer;
+  border-radius: 999px;
+  padding: 11px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.ap-btn:active{ transform: translateY(1px); }
+
+.ap-btn--primary{
+  background: linear-gradient(135deg, var(--sage), var(--champagne));
+  color: #2f352f;
+  box-shadow: var(--shadow-soft);
+}
+.ap-btn--primary:hover{ box-shadow: var(--shadow); }
+
+.ap-btn--ghost{
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(74,63,53,0.14);
+}
+.ap-btn--ghost:hover{
+  background: rgba(255,255,255,0.78);
+  box-shadow: var(--shadow-soft);
+}
+
+.ap-btn--full{ width:100%; }
+.ap-btn--sm{ padding: 8px 12px; font-size: 12px; }
+.ap-btn--xs{ padding: 6px 10px; font-size: 11px; }
+
+/* -------------------------
+   Hero
+-------------------------- */
+.ap-hero{ padding: 34px 0 22px; }
+
+.ap-hero__grid{
+  display:grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.ap-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(169,179,122,0.16);
+  border: 1px solid rgba(74,63,53,0.10);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+.ap-hero__title{
+  margin: 14px 0 10px;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.7px;
+}
+.ap-hero__subtitle{
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.ap-hero__highlights{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.ap-pill{
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(74,63,53,0.12);
+  padding: 10px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+/* -------------------------
+   Cards / Booking
+-------------------------- */
+.ap-card{
+  background: rgba(255,255,255,0.68);
+  border: 1px solid rgba(74,63,53,0.12);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+}
+
+.ap-card--booking{
+  padding: 18px;
+  position: sticky;
+  top: 86px;
+}
+
+.ap-card__title{
+  margin:0 0 6px;
+  font-size: 18px;
+  letter-spacing: -0.2px;
+}
+.ap-card__desc{
+  margin:0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ap-card--feature{ padding: 18px; }
+
+.ap-card__heading{
+  margin:0 0 8px;
+  font-size: 16px;
+}
+.ap-card__text{
+  margin:0 0 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.ap-form{ display:block; }
+
+.ap-fieldset{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ap-field{ display:flex; flex-direction:column; gap:6px; }
+.ap-label{ font-size: 12px; font-weight: 700; color: var(--sage-dark); }
+
+.ap-input{
+  border-radius: 14px;
+  border: 1px solid rgba(74,63,53,0.16);
+  background: rgba(245,245,220,0.65);
+  padding: 11px 12px;
+  outline: none;
+}
+
+.ap-input:focus{
+  border-color: rgba(169,179,122,0.70);
+  box-shadow: 0 0 0 4px rgba(169,179,122,0.16);
+}
+
+/* -------------------------
+   Calendário visual
+-------------------------- */
+.ap-calendar{
+  border-radius: 18px;
+  border: 1px dashed rgba(74,63,53,0.18);
+  background: rgba(239,239,214,0.55);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.ap-cal__header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom: 10px;
+}
+
+.ap-cal__title{
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.2px;
+  color: var(--sage-dark);
+}
+
+.ap-cal__nav{
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(74,63,53,0.12);
+  background: rgba(255,255,255,0.75);
+  cursor:pointer;
+  font-size: 18px;
+  color: rgba(90,100,85,0.95);
+}
+.ap-cal__nav:hover{ background: rgba(255,255,255,0.90); }
+
+.ap-cal__weekdays{
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap:6px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.ap-cal__grid{
+  display:grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap:6px;
+}
+
+.ap-day{
+  position:relative;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(74,63,53,0.15);
+  background: #ffffff;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size: 12px;
+  font-weight: 800;
+  color: rgba(90,100,85,0.95);
+}
+.ap-day:hover{ box-shadow: var(--shadow-soft); transform: translateY(-1px); }
+
+.ap-day--muted{ opacity: 0.35; cursor: default; }
+
+.ap-day--busy{
+  background: rgba(228,75,75,0.15);
+  border-color: rgba(228,75,75,0.55);
+  color: rgba(228,75,75,0.75);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.ap-day--sel{
+  background: rgba(47,191,113,0.18);
+  border-color: rgba(47,191,113,0.55);
+}
+
+.ap-day--in,
+.ap-day--out{
+  background: rgba(47,191,113,0.28);
+  border-color: rgba(47,191,113,0.75);
+}
+
+.ap-cal__legend{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ap-leg{ display:flex; align-items:center; gap:6px; }
+.ap-leg__dot{ width:10px; height:10px; border-radius:999px; display:inline-block; }
+.ap-leg__dot--free{ background:#fff; border: 1px solid rgba(74,63,53,0.25); }
+.ap-leg__dot--sel{
+  background:#2FBF71;
+  border: 1px solid rgba(47,191,113,0.60);
+  box-shadow: 0 0 0 4px rgba(47,191,113,0.14);
+}
+.ap-leg__dot--busy{
+  background:#E44B4B;
+  border: 1px solid rgba(228,75,75,0.60);
+  box-shadow: 0 0 0 4px rgba(228,75,75,0.14);
+}
+
+/* -------------------------
+   Resumo de preço
+-------------------------- */
+.ap-summary{
+  border-radius: 18px;
+  border: 1px solid rgba(74,63,53,0.12);
+  background: rgba(255,255,255,0.72);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.ap-summary__row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+/* -------------------------
+   Sections + grid
+-------------------------- */
+.ap-section{ padding: 34px 0; }
+
+.ap-section__header{
+  margin-bottom: 18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.ap-section__title{
+  margin:0;
+  font-size: 24px;
+  letter-spacing: -0.3px;
+}
+.ap-section__subtitle{
+  margin:0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.ap-grid{ display:grid; gap: 14px; }
+.ap-grid--cards{ grid-template-columns: repeat(3, 1fr); }
+
+.ap-list{
+  margin: 10px 0 10px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ap-list li{ margin: 6px 0; }
+
+/* -------------------------
+   Footer
+-------------------------- */
+.ap-footer{
+  padding: 28px 0 20px;
+  background: rgba(239,239,214,0.60);
+  border-top: 1px solid rgba(74,63,53,0.08);
+}
+
+/* -------------------------
+   Helpers
+-------------------------- */
+.ap-row{ display:flex; gap:10px; align-items:center; }
+.ap-row--between{ justify-content:space-between; }
+
+/* -------------------------
+   PETS — final limpo
+-------------------------- */
+.ap-petsHead{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(74,63,53,0.10);
+  margin-bottom: 12px;
+}
+
+.ap-petsActions{
+  display:flex;
+  gap:10px;
+  align-items:flex-end;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ap-petsList{
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.ap-petCard{
+  border-radius: 18px;
+  border: 1px solid rgba(74,63,53,0.12);
+  background: rgba(245,245,220,0.55);
+  padding: 14px;
+}
+
+.ap-petCard .ap-card__heading{
+  font-size: 14px;
+  margin: 0 0 10px;
+  color: var(--sage-dark);
+}
+
+.ap-petCard .ap-fieldset{ margin-bottom: 10px; }
+
+.ap-petCard textarea.ap-input{
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Mancha oval SOMENTE na área do botão */
+.ap-confirm-area{
+  position: relative;
+  padding: 14px 12px 12px;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(169,179,122,0.30),
+      rgba(169,179,122,0.14) 45%,
+      transparent 72%
+    );
+}
+.ap-confirm-area > *{ position: relative; z-index: 1; }
+
+/* ✅ PATCH: esconder aviso do cliente (você pediu para NÃO aparecer) */
+#workdayNotice{ display:none !important; }
+
+/* -------------------------
+   Responsive
+-------------------------- */
+@media (max-width: 980px){
+  .ap-hero__grid{ grid-template-columns: 1fr; }
+  .ap-card--booking{ position: relative; top:auto; }
+  .ap-grid--cards{ grid-template-columns: 1fr; }
+  .ap-hero__title{ font-size: 34px; }
+  .ap-nav{ display:none; }
+}
+
+@media (max-width: 520px){
+  .ap-container{ width: calc(100% - 28px); }
+  .ap-fieldset{ grid-template-columns: 1fr; }
+  .ap-hero__title{ font-size: 30px; }
+  .ap-petsHead{ flex-direction: column; align-items: stretch; }
+  .ap-petsActions{ width: 100%; justify-content: space-between; }
+  .ap-petsActions .ap-btn{ flex: 1; }
+}
